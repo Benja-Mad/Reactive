@@ -12,11 +12,11 @@ script = ExtResource("2_a2sqk")
 text = "Lobby"
 
 [node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control" index="0"]
-custom_minimum_size = Vector2(629, 375)
+custom_minimum_size = Vector2(629, 330)
 clip_contents = true
-offset_left = -110.0
-offset_right = 519.0
-offset_bottom = 375.0
+offset_left = 485.0
+offset_right = 1114.0
+offset_bottom = 340.0
 
 [node name="Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer#MarginContainer" type="MarginContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" index="0" unique_id=283291464]
 layout_mode = 2
@@ -60,22 +60,16 @@ text = "Waiting for players"
 horizontal_alignment = 1
 
 [node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer2" type="PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control" index="1" unique_id=572558282]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.1
-anchor_right = 0.5
-anchor_bottom = 0.1
-offset_left = -511.0
-offset_right = -183.0
-offset_bottom = 375.0
-grow_horizontal = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+layout_mode = 0
+offset_left = 133.0
+offset_top = 10.0
+offset_right = 461.0
+offset_bottom = 340.0
 
 [node name="Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer#MarginContainer" type="MarginContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer2" index="0" unique_id=551943434]
-custom_minimum_size = Vector2(0, 375)
+custom_minimum_size = Vector2(0, 330)
 layout_mode = 2
+theme_type_variation = &"Tight"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer2/Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer#MarginContainer" index="0" unique_id=1918660123]
 layout_mode = 2
@@ -87,8 +81,10 @@ theme_type_variation = &"Zero"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-texture = ExtResource("3_0nkhr")
-stretch_mode = 2
+custom_minimum_size = Vector2(128, 128)
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
 
 [node name="PlayerName" type="Label" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer2/Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer#MarginContainer/VBoxContainer" index="1" unique_id=1467686971]
 unique_name_in_owner = true

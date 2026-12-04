@@ -5,6 +5,7 @@ shader_type canvas_item;
 uniform float side = 10.0;           // triangle side, in sheet pixels (the sheet is 1152x648)
 uniform float wave_length = 20.0;    // in triangles
 uniform float wave_speed = 1.1;
+uniform float dim : hint_range(0.0, 1.0) = 0.0; // darkens the sky behind the views opened from the menu
 uniform float smallest = 0.3;        // triangle scale at the trough of a wave
 
 vec3 dusk(vec2 at) {
@@ -35,5 +36,5 @@ void fragment() {
 	float phase = (flat_at.x * 0.8 + flat_at.y * 0.6) / wave_length * 6.2832 - TIME * wave_speed;
 	float scale = mix(smallest, 1.0, 0.5 + 0.5 * sin(phase));
 	float inside = step((1.0 - scale) / 3.0, min(bary.x, min(bary.y, bary.z)));
-	COLOR = vec4(colour * mix(0.84, 1.0, inside), 1.0);
+	COLOR = vec4(colour * mix(0.84, 1.0, inside) * (1.0 - dim), 1.0);
 }

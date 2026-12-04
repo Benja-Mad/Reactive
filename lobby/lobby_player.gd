@@ -26,7 +26,9 @@ func update() -> void:
 		return
 	name_label.text = player.name
 	role_label.text = Statics.get_role_name(player.role)
-	ready_icon.modulate = Color.GREEN if player.vote else Color.WHITE
+	ready_icon.texture = Statics.get_role_portrait(player.role)
+	ready_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ready_icon.modulate = Color(0.62, 1.0, 0.62) if player.vote else Color.WHITE
 
 
 func _handle_player_updated(id: int) -> void:

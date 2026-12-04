@@ -34,6 +34,8 @@ var _initial_window_scale_mode: Window.ContentScaleMode
 var _initial_window_scale_aspect: Window.ContentScaleAspect
 
 @onready var player_id: Label = %PlayerId
+@onready var mute_button: Button = %MuteButton
+const SETTINGS := "user://settings.cfg"
 
 func _enter_tree() -> void:
 	instance = self
@@ -45,10 +47,22 @@ func _ready() -> void:
 	get_window().size_changed.connect(_handle_size_changed)
 	_update_window_scale()
 	get_tree().node_added.connect(_handle_node_added)
+	var saved := ConfigFile.new()
+	saved.load(SETTINGS) # a missing file just leaves the default: sound on
+	_set_muted(saved.get_value("audio", "muted", false))
+	mute_button.pressed.connect(func() -> void:
+		_set_muted(not AudioServer.is_bus_mute(0))
+		saved.set_value("audio", "muted", AudioServer.is_bus_mute(0))
+		saved.save(SETTINGS))
 	
 	if not OS.is_debug_build():
 		multiplayer_test = false
 		player_id.hide()
+
+
+func _set_muted(muted: bool) -> void:
+	AudioServer.set_bus_mute(0, muted)
+	mute_button.text = "unmute" if muted else "mute"
 
 
 func sort_players() -> void:
@@ -172,12 +186,9 @@ func _handle_size_changed() -> void:
 
 
 func _update_window_scale() -> void:
-	if _is_window_small:
-		get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-		get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
-	else:
-		get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
-		get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+	# Menus always scale with the window: unscaled, the lobby shrank to a corner of a large one.
+	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 
 
 func _handle_node_added(node: Node) -> void:

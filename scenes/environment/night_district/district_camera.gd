@@ -24,7 +24,13 @@ func _ready() -> void:
 	rotation_degrees = Vector3(-pitch_degrees, -6.0, 0.0)
 	_offset = global_basis.z * 32.0
 	_center = Vector3(_target.global_position.x, 3.5, _target.global_position.z)
-	global_position = _center + _offset
+	# Move in whole scenery-pixel cells (see scenery_pixels.gdshader), or the street shimmers as it scrolls.
+	var view_height_px := float(get_viewport().get(&"size").y) # Window or SubViewport pixels, not canvas units
+	var cell := maxf(1.0, roundf(view_height_px / 540.0)) * size / view_height_px
+	var along := global_basis.inverse() * (_center + _offset)
+	along.x = snappedf(along.x, cell)
+	along.y = snappedf(along.y, cell)
+	global_position = global_basis * along
 
 func _process(delta: float) -> void:
 	if not current or not is_instance_valid(_target):
@@ -38,4 +44,10 @@ func _process(delta: float) -> void:
 	_center += correction * (1.0 - exp(-follow_speed * delta))
 	_center.x = clampf(_center.x, limit.position.x, limit.end.x)
 	_center.z = clampf(_center.z, limit.position.y, limit.end.y)
-	global_position = _center + _offset
+	# Move in whole scenery-pixel cells (see scenery_pixels.gdshader), or the street shimmers as it scrolls.
+	var view_height_px := float(get_viewport().get(&"size").y) # Window or SubViewport pixels, not canvas units
+	var cell := maxf(1.0, roundf(view_height_px / 540.0)) * size / view_height_px
+	var along := global_basis.inverse() * (_center + _offset)
+	along.x = snappedf(along.x, cell)
+	along.y = snappedf(along.y, cell)
+	global_position = global_basis * along

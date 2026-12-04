@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b6cfq0qe7ynw6"]
 
+[ext_resource type="Theme" path="res://lobby/lobby_theme.tres" id="plate"]
 [ext_resource type="Script" uid="uid://c8lsyb801m532" path="res://autoloads/game.gd" id="1_fmbhi"]
 [ext_resource type="Script" uid="uid://bnqpng0o60r43" path="res://scripts/player_data_resource.gd" id="2_xaonh"]
 [ext_resource type="PackedScene" uid="uid://caa4uo043uxpt" path="res://scenes/main_scene.tscn" id="3_du0e2"]
@@ -21,7 +22,7 @@ role = 2
 
 [node name="Game" type="Node" unique_id=369504755]
 script = ExtResource("1_fmbhi")
-multiplayer_test = true
+multiplayer_test = false
 unique_roles = false
 all_roles = false
 min_players = 2
@@ -41,3 +42,22 @@ offset_left = -10.0
 offset_bottom = 23.0
 grow_horizontal = 0
 horizontal_alignment = 2
+
+[node name="MuteButton" type="Button" parent="CanvasLayer"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -92.0
+offset_top = -30.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+tooltip_text = "Turn all game sound off or back on"
+theme = ExtResource("plate")
+theme_override_font_sizes/font_size = 12
+text = "mute"

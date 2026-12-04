@@ -1,16 +1,15 @@
 [gd_scene format=3 uid="uid://bsn3nuwmv32f3"]
 
 [ext_resource type="Script" uid="uid://bov1x2s45p5h" path="res://scenes/characters/programming_block.gd" id="1_h1672"]
-[ext_resource type="PackedScene" uid="uid://cdcedsrb4k4hi" path="res://scenes/blocks/fire_block.tscn" id="2_0wxhh"]
 [ext_resource type="Script" uid="uid://hf7x31tpoxsx" path="res://scripts/blocks/program_container.gd" id="2_oov3s"]
-[ext_resource type="PackedScene" uid="uid://dggg8kpd56iri" path="res://scenes/blocks/flame_wave_block.tscn" id="4_b3stw"]
-[ext_resource type="PackedScene" uid="uid://bkxnrg3rqpdom" path="res://scenes/blocks/heal_block.tscn" id="5_2luux"]
-[ext_resource type="PackedScene" uid="uid://ubuoy7v8m13m" path="res://scenes/blocks/ice_shard_block.tscn" id="6_0eucc"]
 [ext_resource type="PackedScene" uid="uid://kbacwuxsnlmm" path="res://scenes/blocks/if_block.tscn" id="7_2luux"]
 
+[ext_resource type="PackedScene" path="res://scenes/blocks/attack_block.tscn" id="attack"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/action_block.tscn" id="action"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/endcycle_block.tscn" id="endcycle"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/compare_block.tscn" id="compare"]
 [ext_resource type="Texture2D" path="res://scenes/ui/kit/wenrexa/hp_below.png" id="i_hp"]
+[ext_resource type="Texture2D" path="res://scenes/ui/kit/wenrexa/hp_above.png" id="i_ally_hp"]
 [ext_resource type="Texture2D" path="res://scenes/ui/kit/wenrexa/enemy_near.png" id="i_enemy"]
 [ext_resource type="Texture2D" path="res://scenes/ui/kit/wenrexa/ice_shard.png" id="i_chill"]
 [ext_resource type="Texture2D" path="res://scenes/ui/kit/wenrexa/heal.png" id="i_ally"]
@@ -89,7 +88,7 @@ offset_bottom = 150.0
 visible = false
 theme_override_styles/normal = SubResource("Console")
 theme_override_font_sizes/font_size = 12
-text = "Sequence  ·  right click to delete"
+text = "Budget"
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1282061176]
 anchor_left = 1.0
@@ -173,19 +172,61 @@ size_flags_horizontal = 3
 
 [node name="Label" type="Label" parent="CodeList/Scroll/VBoxContainer" unique_id=2136607225]
 layout_mode = 2
-text = "Instructions"
+text = "Attacks"
 
-[node name="FireBlock" parent="CodeList/Scroll/VBoxContainer" unique_id=1322697723 instance=ExtResource("2_0wxhh")]
+[node name="Bolt" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("attack")]
 layout_mode = 2
+attack = 0
 
-[node name="FlameWaveBlock" parent="CodeList/Scroll/VBoxContainer" unique_id=1731859500 instance=ExtResource("4_b3stw")]
+[node name="Ring" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("attack")]
 layout_mode = 2
+attack = 1
 
-[node name="HealBlock" parent="CodeList/Scroll/VBoxContainer" unique_id=2068304700 instance=ExtResource("5_2luux")]
+[node name="Mend" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("attack")]
 layout_mode = 2
+attack = 2
 
-[node name="IceShardBlock" parent="CodeList/Scroll/VBoxContainer" unique_id=1162830229 instance=ExtResource("6_0eucc")]
+[node name="Guard" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("attack")]
 layout_mode = 2
+attack = 3
+
+[node name="Lance" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("attack")]
+layout_mode = 2
+attack = 4
+
+[node name="ActionsLabel" type="Label" parent="CodeList/Scroll/VBoxContainer"]
+layout_mode = 2
+text = "Actions"
+tooltip_text = "Drop one on an attack in your program: attack.action()"
+mouse_filter = 1
+
+[node name="Burst" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("action")]
+layout_mode = 2
+action = 0
+
+[node name="Hold" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("action")]
+layout_mode = 2
+action = 1
+
+[node name="Chase" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("action")]
+layout_mode = 2
+action = 2
+
+[node name="Carry" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("action")]
+layout_mode = 2
+action = 3
+
+[node name="Trap" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("action")]
+layout_mode = 2
+action = 4
+
+[node name="Widen" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("action")]
+layout_mode = 2
+action = 5
+
+[node name="FlowLabel" type="Label" parent="CodeList/Scroll/VBoxContainer"]
+layout_mode = 2
+text = "Flow"
 
 [node name="IfBlock" parent="CodeList/Scroll/VBoxContainer" unique_id=415804062 instance=ExtResource("7_2luux")]
 layout_mode = 2
@@ -205,6 +246,15 @@ value = 50.0
 
 [node name="Icon" parent="CodeList/Scroll/VBoxContainer/Hp/Row" index="0"]
 texture = ExtResource("i_hp")
+
+[node name="AllyHp" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("compare")]
+layout_mode = 2
+tooltip_text = "Health of your most hurt ally still standing, as a percentage."
+attribute = 4
+value = 50.0
+
+[node name="Icon" parent="CodeList/Scroll/VBoxContainer/AllyHp/Row" index="0"]
+texture = ExtResource("i_ally_hp")
 
 [node name="EnemyDistance" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("compare")]
 layout_mode = 2

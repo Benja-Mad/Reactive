@@ -1,6 +1,10 @@
 class_name BlockContainer
 extends VBoxContainer
 
+## A template being tried on this container, and a block being moved, while a drop is checked.
+var trial_cost := 0
+static var lifted: ProgramBlock
+
 ## Texto que se ve mientras el contenedor no tiene bloques, para saber qué va ahí.
 @export var empty_hint: String = ""
 
@@ -27,11 +31,22 @@ func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
 		return false
 	if not _accepts_block(data as ProgramBlock):
 		return false
-	return _is_ability_allowed(data as AbilityBlock)
+	var editor := _find_editor()
+	if editor != null:
+		# Price the program as it would be after the drop.
+		trial_cost = data.cost()
+		lifted = null if data.is_template else data
+		var fits: bool = editor.budget_left() >= 0
+		trial_cost = 0
+		lifted = null
+		if not fits:
+			return false
+	return _is_attack_allowed(data as AttackBlock)
 
 
 func _accepts_block(block: ProgramBlock) -> bool:
-	if block is ConditionBlock:
+	# Conditions go in an if, actions go on an attack.
+	if block is ConditionBlock or block is ActionBlock:
 		return false
 	return true
 
@@ -44,16 +59,30 @@ func execute(context: ProgramContext) -> void:
 			(child as ProgramBlock).execute(context)
 
 
-func _is_ability_allowed(block: AbilityBlock) -> bool:
+func _is_attack_allowed(block: AttackBlock) -> bool:
 	if block == null:
 		return true
 	var character := _find_character()
 	if character == null:
 		return true
 	var player: Statics.PlayerData = Game.instance.get_player(character.get_multiplayer_authority())
-	if player == null or player.role == Statics.Role.NONE:
-		return true
-	return Statics.get_ability_role(block.get_ability()) == player.role
+	return player == null or Statics.attack_allowed(block.attack, player.role)
+
+
+## Budget points this container holds: its blocks run one after another, so they add up.
+func cost() -> int:
+	var total := trial_cost
+	for child in get_children():
+		if child is ProgramBlock and child != lifted and not child.is_queued_for_deletion():
+			total += (child as ProgramBlock).cost()
+	return total
+
+
+func _find_editor() -> Node:
+	var node: Node = get_parent()
+	while node != null and not node.has_method("budget_left"):
+		node = node.get_parent()
+	return node
 
 
 func _find_character() -> Character:

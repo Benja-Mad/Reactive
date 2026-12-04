@@ -88,6 +88,16 @@ layout_mode = 2
 script = ExtResource("3_amtef")
 empty_hint = "runs when true"
 
+[node name="AddElif" type="Button" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "Adds another tested branch before else"
+theme_override_colors/font_color = Color(1, 0.82, 0.55, 1)
+theme_override_font_sizes/font_size = 12
+flat = true
+text = "+ elif"
+
 [node name="Label3" type="Label" parent="VBoxContainer" unique_id=1901690122]
 visible = false
 layout_mode = 2

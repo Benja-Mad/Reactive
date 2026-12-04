@@ -4,9 +4,13 @@
 
 [ext_resource type="Texture2D" path="res://scenes/ui/kit/dusk_clouds.png" id="clouds"]
 [ext_resource type="Shader" path="res://scenes/ui/kit/dusk_print.gdshader" id="dusk"]
+[ext_resource type="Script" path="res://scenes/ui/kit/sheet_fit.gd" id="fit"]
+[ext_resource type="Theme" path="res://scenes/ui/kit/dispatch_theme.tres" id="dispatch"]
+[ext_resource type="Texture2D" path="res://scenes/ui/kit/dispatch_cursor.svg" id="cursor"]
 
 [sub_resource type="ShaderMaterial" id="Sky"]
 shader = ExtResource("dusk")
+shader_parameter/dim = 0.3
 
 [sub_resource type="StyleBoxEmpty" id="NoBand"]
 
@@ -31,12 +35,9 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="MarginContainer2" type="MarginContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("fit")
 theme_type_variation = &"Zero"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2"]
@@ -50,58 +51,50 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
 
 [node name="Label" type="Label" parent="MarginContainer2/VBoxContainer/Panel"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.9
-anchor_right = 0.5
-anchor_bottom = 0.9
-offset_left = -104.5
-offset_top = -88.0
-offset_right = 104.5
-grow_horizontal = 2
-grow_vertical = 0
-size_flags_horizontal = 4
-size_flags_vertical = 10
-size_flags_stretch_ratio = 0.5
-theme_type_variation = &"Title"
-theme_override_colors/font_color = Color(0.13, 0.13, 0.27, 1)
-text = "Screen"
+layout_mode = 0
+offset_left = 0.0
+offset_top = 140.0
+offset_right = 1152.0
+offset_bottom = 200.0
+texture_filter = 1
+theme_override_colors/font_color = Color(0.99, 0.9, 0.8, 1)
+theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
+text = "Screen"
 
 [node name="BackButton" type="Button" parent="MarginContainer2/VBoxContainer/Panel"]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.9
-anchor_right = 0.5
-anchor_bottom = 0.9
-offset_left = -314.0
-offset_top = -68.0
-offset_right = -250.0
-offset_bottom = -4.0
-text = "く"
+layout_mode = 0
+offset_left = 511.0
+offset_top = 572.0
+offset_right = 631.0
+offset_bottom = 616.0
+texture_filter = 1
+theme = ExtResource("dispatch")
+theme_override_colors/font_color = Color(0.99, 0.9, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.74, 0.42, 1)
+theme_override_colors/font_focus_color = Color(1, 0.74, 0.42, 1)
+theme_override_colors/icon_hover_color = Color(1, 0.74, 0.42, 1)
+theme_override_colors/icon_focus_color = Color(1, 0.74, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "back"
+icon = ExtResource("cursor")
+alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer2/VBoxContainer"]
+mouse_filter = 2
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"Zero"
 
 [node name="Control" type="Control" parent="MarginContainer2/VBoxContainer/MarginContainer"]
+mouse_filter = 2
 layout_mode = 2
 theme_type_variation = &"Zero"
 
 [node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" type="PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.1
-anchor_right = 0.5
-anchor_bottom = 0.1
-offset_left = -314.5
-offset_right = 314.5
-offset_bottom = 290.0
-grow_horizontal = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+layout_mode = 0
+offset_left = 261.0
+offset_top = 10.0
+offset_right = 891.0
+offset_bottom = 300.0

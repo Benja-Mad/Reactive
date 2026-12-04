@@ -112,7 +112,7 @@ class MatchCheck extends Node:
 		Input.action_press("move_right")
 		await ticks(4)
 		Input.action_release("move_right")
-		character(guest_id).use_ability(Statics.Ability.ICE_SHARD)
+		character(guest_id).cast(Statics.Attack.BOLT, Statics.Action.BURST)
 
 	func rescue_sensor(palette: Node, context) -> bool:
 		var sensor = palette.get_node("FallenAllyDistance")
@@ -184,10 +184,32 @@ class MatchCheck extends Node:
 		branch.condition_container._drop_data(Vector2.ZERO, palette.get_node("Hp"))
 		branch.condition_container.get_child(0).greater = true
 		branch.condition_container._drop_data(Vector2(0, 999), palette.get_node("ChilledDistance"))
-		branch.then_container._drop_data(Vector2.ZERO, palette.get_node("FlameWaveBlock"))
+		branch.then_container._drop_data(Vector2.ZERO, palette.get_node("Ring"))
 		branch.else_container._drop_data(Vector2.ZERO, palette.get_node("EndCycle"))
 		# Verify that returning from a branch skips later top-level instructions.
-		sequence._drop_data(Vector2(0, 999), palette.get_node("FireBlock"))
+		sequence._drop_data(Vector2(0, 999), palette.get_node("Bolt"))
+		# The if costs its dearest branch (ring.burst, 3) and the bolt adds 1, leaving 2 of 6: a second
+		# ring in the sequence is refused, a bolt fits, and a ring in the else branch is free.
+		if editor.budget_left() != 2 or sequence._can_drop_data(Vector2.ZERO, palette.get_node("Ring")) \
+				or not sequence._can_drop_data(Vector2.ZERO, palette.get_node("Bolt")) \
+				or not branch.else_container._can_drop_data(Vector2.ZERO, palette.get_node("Ring")) \
+				or sequence._can_drop_data(Vector2.ZERO, palette.get_node("Chase")):
+			failures.append("Budget")
+		# Actions are priced too: ring.chase() and bolt.widen() spend the last 2 points.
+		var ring_block = branch.then_container.get_child(0)
+		var bolt_block = sequence.get_child(-1)
+		ring_block._drop_data(Vector2.ZERO, palette.get_node("Chase"))
+		bolt_block._drop_data(Vector2.ZERO, palette.get_node("Widen"))
+		if editor.budget_left() != 0 or ring_block.call_text() != "ring.chase()":
+			failures.append("Action price")
+		# An elif is one more path: it may hold as much as the dearest branch (4) and no more.
+		var elif_branch: Dictionary = branch.add_elif()
+		elif_branch.then._drop_data(Vector2.ZERO, palette.get_node("Ring"))
+		elif_branch.then._drop_data(Vector2.ZERO, palette.get_node("Bolt"))
+		if editor.budget_left() != 0 or elif_branch.then._can_drop_data(Vector2.ZERO, palette.get_node("Bolt")) \
+				or elif_branch.then.get_child(0)._can_drop_data(Vector2.ZERO, palette.get_node("Chase")):
+			failures.append("Elif budget")
+		ring_block._drop_data(Vector2.ZERO, palette.get_node("Burst"))
 		editor.cast_timer.timeout.emit()
 		if not editor.last_trace.ends_with("else · end_cycle()"):
 			failures.append("Cold guard / early return")
@@ -198,16 +220,16 @@ class MatchCheck extends Node:
 			if diver.slow_time > 0: break
 			await get_tree().physics_frame
 		for i in 150:
-			if diver.currentHealth == 40: break
+			if diver.currentHealth == 69: break
 			await get_tree().physics_frame
-		if not "flame_wave()" in editor.last_trace:
+		if not "ring.burst()" in editor.last_trace:
 			failures.append("Wave did not fire at a slowed enemy")
 		editor.cast_timer.stop()
 		print("PROGRAM frame=", Engine.get_process_frames(), " ", editor.last_trace)
 		await ticks(12)
 		editor.code_list_btn.pressed.emit()
-		# Ice deals 10 and the wave deals 40. The crab is outside the wave.
-		await expect_both("WAVE ON SLOWED ENEMY", {"diver":40, "crab":30, "chilled":true})
+		# Ice deals 6 and the ring deals 15. The crab is outside the wave.
+		await expect_both("WAVE ON SLOWED ENEMY", {"diver":69, "crab":30, "chilled":true})
 		character(guest_id).take_damage(200)
 		await ticks(38)
 		await expect_both("RESCUE START", {"rescue_sensor":true, "down":true, "restarting":true})

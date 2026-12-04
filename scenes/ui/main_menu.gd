@@ -11,7 +11,7 @@ extends Control
 
 func _ready() -> void:
 	if Game.instance.multiplayer_test:
-		get_tree().change_scene_to_file("res://lobby/lobby_test.tscn")
+		get_tree().change_scene_to_file.call_deferred("res://lobby/lobby_test.tscn")
 		return
 	
 	quit.pressed.connect(func() -> void: get_tree().quit())
@@ -24,18 +24,17 @@ func _ready() -> void:
 		get_tree().change_scene_to_file("res://lobby/join_screen.tscn"))
 	credits.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/ui/credits.tscn"))
 	
-	resized.connect(_fit_artwork)
-	_fit_artwork()
 	for button: Button in [solo, host, join, credits, quit]:
 		button.mouse_entered.connect(button.grab_focus)
+	# Credits and Quit sit side by side under the column, where automatic neighbours miss them:
+	# down walks the whole list, left and right swap between the two.
+	var order: Array[Button] = [solo, host, join, credits, quit]
+	for i in order.size():
+		order[i].focus_neighbor_bottom = order[i].get_path_to(order[(i + 1) % order.size()])
+		order[i].focus_neighbor_top = order[i].get_path_to(order[i - 1])
+	credits.focus_neighbor_right = credits.get_path_to(quit)
+	quit.focus_neighbor_left = quit.get_path_to(credits)
 	solo.grab_focus()
-
-
-func _fit_artwork() -> void:
-	var sheet: Control = $Sheet
-	var factor := minf(size.x / sheet.size.x, size.y / sheet.size.y)
-	sheet.scale = Vector2.ONE * factor
-	sheet.position = (size - sheet.size * factor) * 0.5
 
 
 # Single player: no server, no peers. We keep the OfflineMultiplayerPeer that

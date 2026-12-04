@@ -6,12 +6,16 @@ extends CanvasLayer
 @onready var program_container: ProgramContainer = $PanelContainer/ScrollContainer/ProgramContainer
 @onready var status_label: Label = $Status
 
+## Points one cycle may spend. Statics holds the prices; an if costs its dearest branch.
+const BUDGET := 6
+
 var last_trace: String = "not run yet"
 var last_step := last_trace
 ## Lámparas a los pies que se encienden hasta que corre el programa; solo las ve quien programa.
 var cycle_ring: MeshInstance3D
 var ring_paint: ShaderMaterial
 var ring_flash: Tween
+
 
 
 func _ready() -> void:
@@ -39,8 +43,7 @@ func _build_cycle_ring(player: Node3D) -> void:
 	cycle_ring.mesh = plane
 	cycle_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	player.add_child.call_deferred(cycle_ring)
-	var feet := player.get_node_or_null("Footprint") as Node3D
-	cycle_ring.position = (feet.position if feet else Vector3.ZERO) + Vector3.UP * 0.03
+	cycle_ring.position = Vector3.DOWN * 0.99 # just above the street for either character
 
 
 func _apply_role_filter() -> void:
@@ -52,9 +55,10 @@ func _apply_role_filter() -> void:
 
 func _filter_node(node: Node, role: Statics.Role) -> void:
 	for child in node.get_children():
-		if child is AbilityBlock:
-			var block := child as AbilityBlock
-			block.visible = Statics.get_ability_role(block.get_ability()) == role
+		if child is AttackBlock:
+			var block := child as AttackBlock
+			block.visible = Statics.attack_allowed(block.attack, role)
+			block.wear(role)
 		else:
 			_filter_node(child, role)
 
@@ -63,6 +67,12 @@ func _process(_delta: float) -> void:
 	var character := get_parent() as Character
 	cycle_ring.visible = character != null and not character.is_dead
 	ring_paint.set_shader_parameter("progress", 1.0 - cast_timer.time_left / cast_timer.wait_time)
+	if $Label.visible:
+		$Label.text = "Budget %d / %d  ·  an if costs its dearest branch" % [BUDGET - budget_left(), BUDGET]
+
+
+func budget_left() -> int:
+	return BUDGET - program_container.cost()
 
 
 func _show_status() -> void:

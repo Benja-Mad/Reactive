@@ -8,13 +8,15 @@ extends Node3D
 @export var lunger_every: int = 3
 @export_group("Oleadas")
 @export var waves: int = 5
-@export var first_wave_size: int = 3
-@export var wave_growth: int = 2
+@export var first_wave_size: int = 6
+@export var wave_growth: int = 3
 ## Segundos entre un enemigo y el siguiente dentro de la misma oleada.
-@export var spawn_gap: float = 1.6
-@export var breather: float = 6.0
-## Si una oleada se alarga, la siguiente entra igual y los rezagados se suman (salvo en la última).
-@export var wave_overtime: float = 40.0
+@export var spawn_gap: float = 0.9
+## Calma antes de la primera oleada.
+@export var breather: float = 4.0
+## Segundos tras el último spawn de una oleada hasta que entra la siguiente, queden enemigos o no:
+## las oleadas van por reloj y los rezagados se suman. Solo la última hay que limpiarla.
+@export var wave_gap: float = 5.0
 @onready var spawn_points: Node3D = $SpawnPoints
 ## Los de cuchilla entran por el callejón y los extremos de la calle; los cangrejos, por los extremos.
 @onready var street_gates: Node3D = $EnemyGates/Street
@@ -68,52 +70,55 @@ func _pause(seconds: float) -> void:
 
 
 func _run_waves() -> void:
+	if not await _count_down(1, breather, "starts in %d s"):
+		return
+	# Two players face half again as many: one program each, but they cover each other.
+	var crowd: float = 0.5 + 0.5 * Game.instance.players.size()
 	for wave: int in range(1, waves + 1):
-		var calm := breather
-		while calm > 0.0:
-			_publish_wave(wave, _enemies_alive(), ceili(calm))
-			await _pause(0.25)
-			calm -= 0.25
+		for i in ceili((first_wave_size + wave_growth * (wave - 1)) * crowd):
+			_spawn_next_enemy()
+			_publish_wave(wave, "")
+			await _pause(spawn_gap)
 			if match_over:
 				return
-		var pending := first_wave_size + wave_growth * (wave - 1)
-		var elapsed := 0.0
-		var next_spawn := 0.0
-		while pending > 0 or _enemies_alive() > 0:
-			if pending > 0 and elapsed >= next_spawn:
-				_spawn_next_enemy()
-				pending -= 1
-				next_spawn = elapsed + spawn_gap
-			_publish_wave(wave, pending + _enemies_alive(), 0)
-			if pending == 0 and wave < waves and elapsed >= wave_overtime:
-				break
-			await _pause(0.25)
-			elapsed += 0.25
-			if match_over:
-				return
+		if wave < waves and not await _count_down(wave, wave_gap, "next wave in %d s"):
+			return
+	while _enemies_alive() > 0:
+		_publish_wave(waves, "%d left" % _enemies_alive())
+		await _pause(0.25)
+		if match_over:
+			return
 	_finish.rpc(true)
+
+
+## Counts a pause down on the HUD; false when the match ended meanwhile.
+func _count_down(wave: int, seconds: float, note: String) -> bool:
+	while seconds > 0.0:
+		_publish_wave(wave, note % ceili(seconds))
+		await _pause(0.25)
+		seconds -= 0.25
+		if match_over:
+			return false
+	return true
 
 
 func _enemies_alive() -> int:
 	return get_tree().get_nodes_in_group("enemies").size()
 
 
-func _publish_wave(wave: int, left: int, countdown: int) -> void:
-	var state := [wave, left, countdown]
+func _publish_wave(wave: int, note: String) -> void:
+	var state := [wave, note]
 	if state == _last_wave_state:
 		return
 	_last_wave_state = state
-	_show_wave.rpc(wave, left, countdown)
+	_show_wave.rpc(wave, note)
 
 
 @rpc("authority", "call_local", "reliable")
-func _show_wave(wave: int, left: int, countdown: int) -> void:
+func _show_wave(wave: int, note: String) -> void:
 	current_wave = wave
 	wave_line.text = "Wave %d of %d" % [wave, waves]
-	if countdown > 0:
-		wave_note.text = "starts in %d s" % countdown
-	else:
-		wave_note.text = "%d left" % left
+	wave_note.text = note
 
 
 @rpc("authority", "call_local", "reliable")
@@ -128,6 +133,9 @@ func _finish(won: bool) -> void:
 	end_note.text = "" if won else "on wave %d" % maxi(current_wave, 1)
 	end_note.visible = not won
 	end_panel.show()
+	var scrim := $DeathUI/EndPanel/Scrim as ColorRect
+	scrim.create_tween().tween_method(func(v: float) -> void:
+		(scrim.material as ShaderMaterial).set_shader_parameter("strength", v), 0.0, 1.0, 0.7)
 	retry_button.grab_focus()
 
 

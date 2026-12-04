@@ -13,13 +13,42 @@ enum Role {
 }
 
 
-enum Ability {
-	NONE,
-	FIRE,
-	FLAME_WAVE,
-	ICE_SHARD,
-	HEAL,
-}
+## What a cast is made of. Everyone has the bolt (fire for Damage, ice that slows for Support);
+## ring and lance belong to Damage, mend and guard to Support.
+enum Attack { BOLT, RING, MEND, GUARD, LANCE }
+## What a cast does, written attack.action(). Every action applies to every attack.
+enum Action { BURST, HOLD, CHASE, CARRY, TRAP, WIDEN }
+
+const ATTACK_NAMES: PackedStringArray = ["bolt", "ring", "mend", "guard", "lance"]
+const ATTACK_ROLE: Array[Role] = [Role.NONE, Role.DAMAGE, Role.SUPPORT, Role.SUPPORT, Role.DAMAGE]
+const ATTACK_HINTS: PackedStringArray = [
+	"A shot of your element: fire burns, ice hits softer and slows. Drop it, then give it an action.",
+	"A ring of fire on the ground that burns every enemy in it. Drop it, then give it an action.",
+	"A ring that heals the allies it touches. Drop it, then give it an action.",
+	"A ring that halves the damage allies inside it take. Drop it, then give it an action.",
+	"A heavy shot that goes through every enemy in its way. Drop it, then give it an action.",
+]
+const ACTION_NAMES: PackedStringArray = ["burst", "hold", "chase", "carry", "trap", "widen"]
+const ACTION_HINTS: PackedStringArray = [
+	"Goes off at once, from where you stand.",
+	"Stays where you cast it.",
+	"Goes after the nearest target and stays on it.",
+	"Travels with you.",
+	"Waits, and goes off when a target comes close.",
+	"Spreads out: a ring grows, a bolt becomes three.",
+]
+## The budget is the price list: a cast costs its attack plus its action.
+const ATTACK_COST: PackedInt32Array = [1, 3, 3, 2, 2]
+const ACTION_COST: PackedInt32Array = [0, 0, 1, 1, 0, 1]
+
+
+static func attack_allowed(attack: Attack, role: Role) -> bool:
+	return role == Role.NONE or ATTACK_ROLE[attack] in [Role.NONE, role]
+
+
+## Price of attack.action(): the one place the budget reads prices from.
+static func cast_cost(attack: Attack, action: Action) -> int:
+	return ATTACK_COST[attack] + ACTION_COST[action]
 
 
 static func get_role_name(role: Role) -> String:
@@ -33,26 +62,19 @@ static func get_role_name(role: Role) -> String:
 	return "Unknown"
 
 
-static func get_ability_name(ability: Ability) -> String:
-	match ability:
-		Ability.FIRE:
-			return "fire()"
-		Ability.FLAME_WAVE:
-			return "flame_wave()"
-		Ability.ICE_SHARD:
-			return "ice_shard()"
-		Ability.HEAL:
-			return "heal()"
-	return ""
-
-
-static func get_ability_role(ability: Ability) -> Role:
-	match ability:
-		Ability.FIRE, Ability.FLAME_WAVE:
-			return Role.DAMAGE
-		Ability.ICE_SHARD, Ability.HEAL:
-			return Role.SUPPORT
-	return Role.NONE
+## Head and shoulders of the character a role plays, cut from its idle frame; null until a role is picked.
+static func get_role_portrait(role: Role) -> Texture2D:
+	var bust := AtlasTexture.new()
+	match role:
+		Role.SUPPORT:
+			bust.atlas = load("res://materials/harbor_crew/support.png")
+			bust.region = Rect2(1360 + 48, 148 + 16, 48, 48)
+		Role.DAMAGE:
+			bust.atlas = load("res://materials/harbor_crew/damage.png")
+			bust.region = Rect2(1360 + 50, 148 + 14, 48, 48)
+		_:
+			return null
+	return bust
 
 
 class PlayerData:

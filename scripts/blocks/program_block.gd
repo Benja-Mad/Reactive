@@ -14,6 +14,11 @@ func execute(_context: ProgramContext) -> void:
 	pass
 
 
+## Budget points this block takes while it sits in a program.
+func cost() -> int:
+	return 0
+
+
 func on_dropped() -> void:
 	pass
 

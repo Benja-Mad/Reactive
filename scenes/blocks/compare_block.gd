@@ -3,8 +3,8 @@ extends ConditionBlock
 ## One configurable condition: <attribute> <operator> <value>.
 ## The palette entry is just the attribute; operator and value appear once it is dropped in a program.
 
-enum Attribute { HP, ENEMY_DISTANCE, CHILLED_DISTANCE, FALLEN_ALLY_DISTANCE }
-const NAMES: PackedStringArray = ["hp", "enemy_distance", "chilled_distance", "fallen_ally_distance"]
+enum Attribute { HP, ENEMY_DISTANCE, CHILLED_DISTANCE, FALLEN_ALLY_DISTANCE, ALLY_HP }
+const NAMES: PackedStringArray = ["hp", "enemy_distance", "chilled_distance", "fallen_ally_distance", "ally_hp"]
 
 @export var attribute := Attribute.HP
 @export var greater := false
@@ -16,7 +16,7 @@ const NAMES: PackedStringArray = ["hp", "enemy_distance", "chilled_distance", "f
 
 
 func _ready() -> void:
-	var percent := attribute == Attribute.HP
+	var percent := attribute in [Attribute.HP, Attribute.ALLY_HP]
 	var top := 100.0 if percent else 30.0
 	unit.text = "%" if percent else "m"
 	amount.text = String.num(value, 1 if not percent else 0)
@@ -44,7 +44,7 @@ func evaluate(context: ProgramContext) -> bool:
 
 func describe(context: ProgramContext) -> String:
 	var reading := read(context)
-	var decimals := 0 if attribute == Attribute.HP else 1
+	var decimals := 0 if attribute in [Attribute.HP, Attribute.ALLY_HP] else 1
 	var shown := "none" if reading == INF else String.num(reading, decimals) + unit.text
 	return "%s %s %s %s%s" % [NAMES[attribute], shown, ">" if greater else "<", String.num(value, decimals), unit.text]
 
@@ -58,6 +58,12 @@ func read(context: ProgramContext) -> float:
 	if attribute == Attribute.HP:
 		return health_percent(context)
 	var nearest := INF
+	if attribute == Attribute.ALLY_HP:
+		# The most hurt ally still standing; none when you fight alone.
+		for ally: Character in actor.get_tree().get_nodes_in_group("players"):
+			if ally != actor and not ally.is_dead:
+				nearest = minf(nearest, 100.0 * ally.currentHealth / ally.maxHealth)
+		return nearest
 	if attribute == Attribute.FALLEN_ALLY_DISTANCE:
 		for ally: Character in actor.get_tree().get_nodes_in_group("players"):
 			if ally != actor and ally.is_dead:

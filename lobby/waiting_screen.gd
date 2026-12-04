@@ -33,6 +33,7 @@ func _ready() -> void:
 	role_button.pressed.connect(_handle_role_pressed)
 	role_container.hide()
 	game_start_container.hide()
+	player_texture.texture = Statics.get_role_portrait(Game.instance.get_current_player().role)
 	
 	_update_ready_button()
 	
@@ -55,14 +56,20 @@ func _toggle_ready() -> void:
 
 func _update_player() -> void:
 	var player_ready: bool = Game.instance.get_current_player().vote
-	player_texture.modulate = Color.GREEN if player_ready else Color.WHITE
+	player_texture.texture = Statics.get_role_portrait(Game.instance.get_current_player().role)
+	player_texture.modulate = Color(0.62, 1.0, 0.62) if player_ready else Color.WHITE
 	role_container.hide()
 
 
 func _handle_players_updated() -> void:
 	for child: Node in player_list.get_children():
 		child.queue_free()
-	waiting_label.visible = Game.instance.players.size() == 1 and not Game.instance.solo
+	waiting_label.visible = Game.instance.players.size() == 1
+	if Game.instance.solo:
+		# Nobody to list: the list goes and the player's card takes the centre.
+		var card := player_texture.get_parent().get_parent().get_parent() as Control
+		(waiting_label.get_parent().get_parent() as Control).hide()
+		card.position.x = (1152.0 - card.size.x) * 0.5
 	for player: Statics.PlayerData in Game.instance.players:
 		if player.id != multiplayer.get_unique_id():
 			var lobby_player_inst: LobbyPlayer = LOBBY_PLAYER_SCENE.instantiate()
@@ -98,6 +105,7 @@ func _fill_role_container() -> void:
 func _update_role(role: Statics.Role) -> void:
 	Game.instance.set_current_player_role(role)
 	role_button.text = Statics.get_role_name(role)
+	player_texture.texture = Statics.get_role_portrait(role)
 	role_container.hide()
 
 
