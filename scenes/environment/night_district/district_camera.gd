@@ -5,6 +5,8 @@ extends Camera3D
 @export_range(20.0, 65.0, 1.0) var pitch_degrees: float = 24.0
 @export var follow_speed: float = 7.0
 @export var dead_zone: Vector2 = Vector2(0.7, 0.5)
+## Where the view centre may go (x, z): keeps the frame on the block instead of the empty cross streets.
+@export var limit := Rect2(-22.0, -30.0, 44.0, 32.0)
 
 var _target: Node3D
 var _center: Vector3
@@ -34,4 +36,6 @@ func _process(delta: float) -> void:
 		0.0,
 		signf(distance.z) * maxf(absf(distance.z) - dead_zone.y, 0.0))
 	_center += correction * (1.0 - exp(-follow_speed * delta))
+	_center.x = clampf(_center.x, limit.position.x, limit.end.x)
+	_center.z = clampf(_center.z, limit.position.y, limit.end.y)
 	global_position = _center + _offset

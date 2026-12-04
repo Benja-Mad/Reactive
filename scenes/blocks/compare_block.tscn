@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/blocks/compare_block.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/icon_block.tscn" id="base"]
+
+[sub_resource type="StyleBoxFlat" id="Well"]
+bg_color = Color(0.02, 0.06, 0.065, 1)
+content_margin_left = 5.0
+content_margin_right = 5.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="WellFocus"]
+bg_color = Color(0.02, 0.06, 0.065, 1)
+border_width_bottom = 1
+border_color = Color(0.25, 0.9, 0.78, 1)
+content_margin_left = 5.0
+content_margin_right = 5.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+
+[node name="CompareBlock" instance=ExtResource("base")]
+script = ExtResource("script")
+
+[node name="Label" parent="Row" index="1"]
+size_flags_horizontal = 3
+clip_text = true
+
+[node name="Operator" type="Button" parent="Row" index="2"]
+visible = false
+custom_minimum_size = Vector2(20, 0)
+tooltip_text = "Switch between less than and greater than"
+theme_override_styles/normal = SubResource("Well")
+theme_override_styles/hover = SubResource("Well")
+theme_override_styles/pressed = SubResource("Well")
+theme_override_styles/focus = SubResource("Well")
+theme_override_colors/font_color = Color(1, 0.82, 0.55, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.8, 1)
+theme_override_colors/font_focus_color = Color(1, 0.82, 0.55, 1)
+text = "<"
+
+[node name="Amount" type="LineEdit" parent="Row" index="3"]
+visible = false
+custom_minimum_size = Vector2(38, 0)
+tooltip_text = "Type the value to compare against"
+theme_override_styles/normal = SubResource("Well")
+theme_override_styles/focus = SubResource("WellFocus")
+theme_override_colors/font_color = Color(1, 0.82, 0.55, 1)
+theme_override_colors/caret_color = Color(1, 0.82, 0.55, 1)
+alignment = 2
+max_length = 4
+select_all_on_focus = true
+
+[node name="Unit" type="Label" parent="Row" index="4"]
+visible = false
+custom_minimum_size = Vector2(10, 0)
+theme_override_colors/font_color = Color(0.6, 0.7, 0.68, 1)
+theme_override_font_sizes/font_size = 12

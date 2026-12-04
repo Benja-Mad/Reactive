@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://scenes/ui/kit/wenrexa/flame_wave.png" id="icon"]
 
 [node name="FlameWaveBlock" unique_id=1322697723 instance=ExtResource("base")]
-tooltip_text = "Daña a los enemigos a 3 m o menos de ti."
+tooltip_text = "Damages enemies within 3 m of you."
 script = ExtResource("1_2nylp")
 
 [node name="Icon" parent="Row" index="0"]

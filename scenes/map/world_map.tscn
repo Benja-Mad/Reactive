@@ -1,15 +1,33 @@
 [gd_scene format=3 uid="uid://bibs4mx1mu5u"]
 
-[ext_resource type="Shader" path="res://scenes/environment/night_district/street.gdshader" id="1_asm0r"]
+[ext_resource type="Shader" path="res://scenes/environment/ground/ground.gdshader" id="1_asm0r"]
+[ext_resource type="Texture2D" path="res://scenes/environment/ground/KB3D_NEC_ConcreteB_basecolor.png" id="road_a"]
+[ext_resource type="Texture2D" path="res://scenes/environment/ground/KB3D_NEC_ConcreteB_normal.png" id="road_n"]
+[ext_resource type="Texture2D" path="res://scenes/environment/ground/KB3D_NEC_ConcreteB_roughness.png" id="road_r"]
+[ext_resource type="Texture2D" path="res://scenes/environment/ground/KB3D_NEC_ConcreteB_ao.png" id="road_o"]
+[ext_resource type="Texture2D" path="res://scenes/environment/ground/KB3D_NEC_StreetTiles_basecolor.png" id="walk_a"]
+[ext_resource type="Texture2D" path="res://scenes/environment/ground/KB3D_NEC_StreetTiles_normal.png" id="walk_n"]
+[ext_resource type="Texture2D" path="res://scenes/environment/ground/KB3D_NEC_StreetTiles_roughness.png" id="walk_r"]
+[ext_resource type="Texture2D" path="res://scenes/environment/ground/KB3D_NEC_StreetTiles_ao.png" id="walk_o"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
-size = Vector2(100, 100)
+size = Vector2(240, 240)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_x004b"]
 render_priority = 0
 shader = ExtResource("1_asm0r")
+shader_parameter/road_tint = Color(0.78, 0.86, 1, 1)
+shader_parameter/walk_tint = Color(1, 0.9, 0.82, 1)
+shader_parameter/road_albedo = ExtResource("road_a")
+shader_parameter/road_normal = ExtResource("road_n")
+shader_parameter/road_rough = ExtResource("road_r")
+shader_parameter/road_ao = ExtResource("road_o")
+shader_parameter/walk_albedo = ExtResource("walk_a")
+shader_parameter/walk_normal = ExtResource("walk_n")
+shader_parameter/walk_rough = ExtResource("walk_r")
+shader_parameter/walk_ao = ExtResource("walk_o")
 
 [node name="WorldMap" type="Node3D" unique_id=1687147662]
 

@@ -7,14 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://bkxnrg3rqpdom" path="res://scenes/blocks/heal_block.tscn" id="5_2luux"]
 [ext_resource type="PackedScene" uid="uid://ubuoy7v8m13m" path="res://scenes/blocks/ice_shard_block.tscn" id="6_0eucc"]
 [ext_resource type="PackedScene" uid="uid://kbacwuxsnlmm" path="res://scenes/blocks/if_block.tscn" id="7_2luux"]
-[ext_resource type="PackedScene" uid="uid://c0pq3kgi8hon5" path="res://scenes/blocks/hp_above_block.tscn" id="8_x7j4p"]
-[ext_resource type="PackedScene" uid="uid://bq52ao21jn0lt" path="res://scenes/blocks/hp_below_block.tscn" id="9_2o377"]
-[ext_resource type="PackedScene" path="res://scenes/blocks/enemy_near_block.tscn" id="10_near"]
 
-[ext_resource type="PackedScene" path="res://scenes/blocks/chilled_block.tscn" id="chilled"]
-[ext_resource type="PackedScene" path="res://scenes/blocks/stalled_block.tscn" id="stalled"]
-[ext_resource type="PackedScene" path="res://scenes/blocks/rescue_block.tscn" id="rescue"]
 [ext_resource type="PackedScene" path="res://scenes/blocks/endcycle_block.tscn" id="endcycle"]
+[ext_resource type="PackedScene" path="res://scenes/blocks/compare_block.tscn" id="compare"]
+[ext_resource type="Texture2D" path="res://scenes/ui/kit/wenrexa/hp_below.png" id="i_hp"]
+[ext_resource type="Texture2D" path="res://scenes/ui/kit/wenrexa/enemy_near.png" id="i_enemy"]
+[ext_resource type="Texture2D" path="res://scenes/ui/kit/wenrexa/ice_shard.png" id="i_chill"]
+[ext_resource type="Texture2D" path="res://scenes/ui/kit/wenrexa/heal.png" id="i_ally"]
 [ext_resource type="Theme" path="res://lobby/lobby_theme.tres" id="Ink"]
 
 [ext_resource type="Texture2D" path="res://scenes/ui/kit/wenrexa/console.png" id="console"]
@@ -89,8 +88,8 @@ offset_right = -18.0
 offset_bottom = 150.0
 visible = false
 theme_override_styles/normal = SubResource("Console")
-theme_override_font_sizes/font_size = 13
-text = "Secuencia  ·  clic derecho para borrar"
+theme_override_font_sizes/font_size = 12
+text = "Sequence  ·  right click to delete"
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1282061176]
 anchor_left = 1.0
@@ -112,7 +111,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("2_oov3s")
-empty_hint = "arrastra aquí tu primera instrucción"
+empty_hint = "drop your first instruction here"
 
 [node name="Status" type="Label" parent="." unique_id=1873402214]
 anchor_left = 1.0
@@ -123,7 +122,7 @@ offset_right = -18.0
 offset_bottom = 118.0
 theme_override_styles/normal = SubResource("Console")
 theme_override_colors/font_color = Color(0.88, 0.82, 0.70, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 max_lines_visible = 3
 text_overrun_behavior = 3
@@ -150,13 +149,13 @@ icon = ExtResource("sequence")
 texture_filter = 1
 theme_override_font_sizes/font_size = 20
 alignment = 0
-tooltip_text = "Abrir o cerrar el editor de bloques"
-text = "Programar   +"
+tooltip_text = "Open or close the block editor"
+text = "Program   +"
 
 [node name="CodeList" type="PanelContainer" parent="." unique_id=632875177]
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -548.0
+offset_left = -600.0
 offset_top = 121.0
 offset_right = -320.0
 anchor_bottom = 1.0
@@ -174,7 +173,7 @@ size_flags_horizontal = 3
 
 [node name="Label" type="Label" parent="CodeList/Scroll/VBoxContainer" unique_id=2136607225]
 layout_mode = 2
-text = "Instrucciones"
+text = "Instructions"
 
 [node name="FireBlock" parent="CodeList/Scroll/VBoxContainer" unique_id=1322697723 instance=ExtResource("2_0wxhh")]
 layout_mode = 2
@@ -196,25 +195,43 @@ layout_mode = 2
 
 [node name="Label2" type="Label" parent="CodeList/Scroll/VBoxContainer" unique_id=761375316]
 layout_mode = 2
-text = "Condiciones"
+text = "Conditions"
 
-[node name="HpAboveBlock" parent="CodeList/Scroll/VBoxContainer" unique_id=689569176 instance=ExtResource("8_x7j4p")]
+[node name="Hp" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("compare")]
 layout_mode = 2
+tooltip_text = "Your health, as a percentage."
+attribute = 0
+value = 50.0
 
-[node name="HpBelowBlock" parent="CodeList/Scroll/VBoxContainer" unique_id=1959711288 instance=ExtResource("9_2o377")]
-layout_mode = 2
+[node name="Icon" parent="CodeList/Scroll/VBoxContainer/Hp/Row" index="0"]
+texture = ExtResource("i_hp")
 
-[node name="EnemyNearBlock" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("10_near")]
+[node name="EnemyDistance" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("compare")]
 layout_mode = 2
+tooltip_text = "Metres to the nearest enemy."
+attribute = 1
+value = 4.0
 
-[node name="Chilled" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("chilled")]
-layout_mode = 2
+[node name="Icon" parent="CodeList/Scroll/VBoxContainer/EnemyDistance/Row" index="0"]
+texture = ExtResource("i_enemy")
 
-[node name="Stalled" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("stalled")]
+[node name="ChilledDistance" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("compare")]
 layout_mode = 2
+tooltip_text = "Metres to the nearest enemy slowed by ice."
+attribute = 2
+value = 3.0
 
-[node name="Rescue" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("rescue")]
+[node name="Icon" parent="CodeList/Scroll/VBoxContainer/ChilledDistance/Row" index="0"]
+texture = ExtResource("i_chill")
+
+[node name="FallenAllyDistance" parent="CodeList/Scroll/VBoxContainer" instance=ExtResource("compare")]
 layout_mode = 2
+tooltip_text = "Metres to the nearest fallen ally. You revive them from 2.2 m."
+attribute = 3
+value = 2.0
+
+[node name="Icon" parent="CodeList/Scroll/VBoxContainer/FallenAllyDistance/Row" index="0"]
+texture = ExtResource("i_ally")
 
 [node name="SwitchSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("switch")

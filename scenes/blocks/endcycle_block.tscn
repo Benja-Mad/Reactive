@@ -6,10 +6,10 @@
 
 [node name="EndCycle" instance=ExtResource("base")]
 script = ExtResource("1_near")
-tooltip_text = "Omite las instrucciones restantes. El próximo ciclo vuelve al principio."
+tooltip_text = "Skips the remaining instructions. The next cycle starts from the top."
 
 [node name="Icon" parent="Row" index="0"]
 texture = ExtResource("icon")
 
 [node name="Label" parent="Row" index="1"]
-text = "Fin de ciclo"
+text = "end_cycle()"

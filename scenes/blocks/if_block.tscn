@@ -16,6 +16,13 @@ content_margin_right = 7.0
 content_margin_top = 5.0
 content_margin_bottom = 7.0
 
+[sub_resource type="StyleBoxFlat" id="Well"]
+bg_color = Color(0.02, 0.06, 0.065, 1)
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+
 [node name="IfBlock" type="PanelContainer" unique_id=1322697723]
 offset_right = 53.0
 offset_bottom = 23.0
@@ -47,13 +54,18 @@ horizontal_alignment = 1
 
 [node name="Mode" type="OptionButton" parent="VBoxContainer/Branch"]
 visible = false
-tooltip_text = "Combina las condiciones de esta rama"
-theme_override_font_sizes/font_size = 14
+tooltip_text = "How this branch combines its conditions"
+theme_override_styles/normal = SubResource("Well")
+theme_override_styles/hover = SubResource("Well")
+theme_override_styles/pressed = SubResource("Well")
+theme_override_styles/focus = SubResource("Well")
+theme_override_colors/font_color = Color(1, 0.82, 0.55, 1)
+theme_override_font_sizes/font_size = 12
 item_count = 2
 selected = 0
-popup/item_0/text = "Todas (Y)"
+popup/item_0/text = "all (and)"
 popup/item_0/id = 0
-popup/item_1/text = "Alguna (O)"
+popup/item_1/text = "any (or)"
 popup/item_1/id = 1
 
 [node name="ConditionContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1215498543]
@@ -61,7 +73,7 @@ visible = false
 custom_minimum_size = Vector2(120, 30)
 layout_mode = 2
 script = ExtResource("2_6hro1")
-empty_hint = "arrastra condiciones…"
+empty_hint = "drop conditions here"
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=1019610663]
 visible = false
@@ -74,7 +86,7 @@ visible = false
 custom_minimum_size = Vector2(120, 30)
 layout_mode = 2
 script = ExtResource("3_amtef")
-empty_hint = "si se cumple…"
+empty_hint = "runs when true"
 
 [node name="Label3" type="Label" parent="VBoxContainer" unique_id=1901690122]
 visible = false
@@ -87,4 +99,4 @@ visible = false
 custom_minimum_size = Vector2(120, 30)
 layout_mode = 2
 script = ExtResource("4_niurx")
-empty_hint = "si no…"
+empty_hint = "runs when false"

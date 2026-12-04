@@ -85,8 +85,8 @@ class MatchCheck extends Node:
 		game.add_player(Statics.PlayerData.new(guest_id, "Brine", 1, Statics.Role.SUPPORT))
 		get_tree().change_scene_to_packed(game.main_scene)
 		await get_tree().scene_changed
-		# Only the two enemies arranged for this encounter should enter the test.
-		get_tree().current_scene.enemy_spawn_interval = 120.0
+		# Only the two enemies arranged for this encounter should enter the test: the first wave never starts.
+		get_tree().current_scene.breather = 120.0
 
 	func character(peer_id: int) -> CharacterBody3D:
 		return get_tree().current_scene.get_node("Players/" + str(peer_id))
@@ -114,14 +114,18 @@ class MatchCheck extends Node:
 		Input.action_release("move_right")
 		character(guest_id).use_ability(Statics.Ability.ICE_SHARD)
 
+	func rescue_sensor(palette: Node, context) -> bool:
+		var sensor = palette.get_node("FallenAllyDistance")
+		sensor.value = 2.2 # Character.RESCUE_RANGE
+		return sensor.evaluate(context)
+
 	func snapshot() -> Dictionary:
 		var rescued = character(guest_id)
 		var actor = character(1)
 		var context = load("res://scripts/blocks/program_context.gd").new(actor)
 		var palette = actor.programming_block.code_list.get_node("Scroll/VBoxContainer")
 		return {"diver": diver.currentHealth, "crab": crab.currentHealth, "crashes": crashes,
-			"stalled_sensor": palette.get_node("Stalled").evaluate(context),
-			"rescue_sensor": palette.get_node("Rescue").evaluate(context),
+			"rescue_sensor": rescue_sensor(palette, context),
 			"hits": hit_bursts, "visible": in_view, "chilled": diver.slow_time > 0.0, "ally": rescued.currentHealth,
 			"restarting": "RESTART" in rescued.label_3d.text, "down": rescued.is_dead}
 
@@ -163,7 +167,7 @@ class MatchCheck extends Node:
 		await ticks(34)
 		Input.action_release("move_down")
 		await ticks(43)
-		await expect_both("RAM", {"diver":90, "hits":1, "crashes":1, "stalled_sensor":true, "visible":true})
+		await expect_both("RAM", {"diver":90, "hits":1, "crashes":1, "visible":true})
 		# Isolate the following ability and rescue checks from a second attack.
 		diver.set_physics_process(false)
 		crab.set_physics_process(false)
@@ -177,14 +181,15 @@ class MatchCheck extends Node:
 		var sequence = editor.program_container
 		sequence._drop_data(Vector2.ZERO, palette.get_node("IfBlock"))
 		var branch = sequence.get_child(0)
-		branch.condition_container._drop_data(Vector2.ZERO, palette.get_node("HpAboveBlock"))
-		branch.condition_container._drop_data(Vector2(0, 999), palette.get_node("Chilled"))
+		branch.condition_container._drop_data(Vector2.ZERO, palette.get_node("Hp"))
+		branch.condition_container.get_child(0).greater = true
+		branch.condition_container._drop_data(Vector2(0, 999), palette.get_node("ChilledDistance"))
 		branch.then_container._drop_data(Vector2.ZERO, palette.get_node("FlameWaveBlock"))
 		branch.else_container._drop_data(Vector2.ZERO, palette.get_node("EndCycle"))
 		# Verify that returning from a branch skips later top-level instructions.
 		sequence._drop_data(Vector2(0, 999), palette.get_node("FireBlock"))
 		editor.cast_timer.timeout.emit()
-		if not editor.last_trace.ends_with("else · fin de ciclo"):
+		if not editor.last_trace.ends_with("else · end_cycle()"):
 			failures.append("Cold guard / early return")
 		sequence.get_child(-1).queue_free()
 		editor.cast_timer.start()

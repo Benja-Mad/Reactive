@@ -24,4 +24,4 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="Row"]
 mouse_filter = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 12

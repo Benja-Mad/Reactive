@@ -27,9 +27,9 @@ static func get_role_name(role: Role) -> String:
 		Role.NONE:
 			return "None"
 		Role.SUPPORT:
-			return "Soporte"
+			return "Support"
 		Role.DAMAGE:
-			return "Daño"
+			return "Damage"
 	return "Unknown"
 
 

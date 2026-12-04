@@ -1,6 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://cgsspji18smle"]
+[gd_scene format=3 uid="uid://cgsspji18smle"]
 
-[ext_resource type="Theme" uid="uid://bwgdrcgopd0s1" path="res://lobby/lobby_theme.tres" id="1_0ce57"]
+[ext_resource type="Theme" path="res://lobby/lobby_light.tres" id="1_0ce57"]
+
+[ext_resource type="Texture2D" path="res://scenes/ui/kit/dusk_clouds.png" id="clouds"]
+[ext_resource type="Shader" path="res://scenes/ui/kit/dusk_print.gdshader" id="dusk"]
+
+[sub_resource type="ShaderMaterial" id="Sky"]
+shader = ExtResource("dusk")
+
+[sub_resource type="StyleBoxEmpty" id="NoBand"]
 
 [node name="LobbyScreen" type="Control"]
 layout_mode = 3
@@ -11,12 +19,16 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_0ce57")
 
-[node name="Stock" type="ColorRect" parent="."]
+[node name="Stock" type="TextureRect" parent="."]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.078, 0.134, 0.137, 1)
+texture_filter = 1
+texture = ExtResource("clouds")
+material = SubResource("Sky")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="MarginContainer2" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -32,6 +44,7 @@ layout_mode = 2
 theme_type_variation = &"Zero"
 
 [node name="Panel" type="Panel" parent="MarginContainer2/VBoxContainer"]
+theme_override_styles/panel = SubResource("NoBand")
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
@@ -52,6 +65,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 10
 size_flags_stretch_ratio = 0.5
 theme_type_variation = &"Title"
+theme_override_colors/font_color = Color(0.13, 0.13, 0.27, 1)
 text = "Screen"
 horizontal_alignment = 1
 

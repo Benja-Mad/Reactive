@@ -23,8 +23,8 @@ func execute(context: ProgramContext) -> void:
 			break
 	if descriptions.is_empty():
 		taken = false
-		descriptions.append("sin condición")
-	var operator := " o " if any_match else " y "
+		descriptions.append("no condition")
+	var operator := " or " if any_match else " and "
 	context.trace.append("%s → %s" % [operator.join(descriptions), "then" if taken else "else"])
 	if taken:
 		pulse(then_label, TRUE_COLOR)

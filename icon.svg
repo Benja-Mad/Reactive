@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
-  <rect x="1" y="1" width="62" height="62" rx="12" fill="#ec6344"/>
-  <!-- A diving bell, its lifting eye and the pulse in the viewport. -->
-  <path fill="#122e39" fill-rule="evenodd" d="M24 14a8 8 0 0 1 16 0v4c9 3 13 10 14 23l3 4v8H7v-8l3-4c1-13 5-20 14-23zm5 0v3h6v-3a3 3 0 0 0-6 0z"/>
-  <circle cx="32" cy="34" r="11" fill="#f5eacc"/>
-  <path d="M21 35h6l3-6 4 11 3-7h6" fill="none" stroke="#122e39" stroke-width="3.6" stroke-linejoin="bevel"/>
-  <path d="M15 48h34" stroke="#ec6344" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <rect width="16" height="16" fill="#fac79e"/>
+  <!-- The R of the game's own pixel font. -->
+  <g fill="#212145"><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/></g>
 </svg>

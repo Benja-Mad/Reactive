@@ -1,0 +1,26 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://scenes/ui/kit/font.fnt" id="pixel"]
+
+[sub_resource type="StyleBoxEmpty" id="Bare"]
+
+[resource]
+default_font = ExtResource("pixel")
+default_font_size = 30
+Button/constants/h_separation = 15
+Button/styles/normal = SubResource("Bare")
+Button/styles/hover = SubResource("Bare")
+Button/styles/pressed = SubResource("Bare")
+Button/styles/hover_pressed = SubResource("Bare")
+Button/styles/focus = SubResource("Bare")
+Button/colors/font_color = Color(0.13, 0.13, 0.27, 1)
+Button/colors/font_focus_color = Color(0.66, 0.17, 0.13, 1)
+Button/colors/font_hover_color = Color(0.66, 0.17, 0.13, 1)
+Button/colors/font_pressed_color = Color(0.42, 0.09, 0.08, 1)
+Button/colors/font_hover_pressed_color = Color(0.42, 0.09, 0.08, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 0)
+Button/colors/icon_hover_color = Color(0.66, 0.17, 0.13, 1)
+Button/colors/icon_focus_color = Color(0.66, 0.17, 0.13, 1)
+Button/colors/icon_pressed_color = Color(0.42, 0.09, 0.08, 1)
+Button/colors/icon_hover_pressed_color = Color(0.42, 0.09, 0.08, 1)
+Label/colors/font_color = Color(0.13, 0.13, 0.27, 1)

@@ -10,7 +10,7 @@ const GLINT_ROW := 12
 const PEAK_GLINT_ROW := 13
 const SPEED: float = 2.5
 const ATTACK_RANGE: float = 1.5
-const ATTACK_DAMAGE: int = 75
+const ATTACK_DAMAGE: int = 30
 const ATTACK_COOLDOWN: float = 1.0
 const SLOW_FACTOR: float = 0.4
 const SLOW_TINT := Color(0.45, 0.75, 1.0)
@@ -20,6 +20,8 @@ var currentHealth: int
 var attack_timer: float = 0.0
 ## Segundos que le quedan frenado por hielo; corre en todos los peers para el tinte.
 var slow_time: float = 0.0
+## Punto de salida de su entrada (p. ej. la boca del callejón); camina ahí antes de perseguir.
+var lead := Vector3.INF
 @onready var visual: Sprite3D = $Visual
 var sprite_heading := 1
 var pose_locked := false
@@ -85,6 +87,15 @@ func _physics_process(delta: float) -> void:
 				offset.y = 0.0
 				if offset.length() <= BLADE_REACH and (offset.is_zero_approx() or offset.normalized().dot(strike_dir) >= 0.5):
 					player.take_damage(ATTACK_DAMAGE)
+	elif lead != Vector3.INF:
+		var way := lead - global_position
+		way.y = 0.0
+		if way.length() < 0.5:
+			lead = Vector3.INF
+		else:
+			var walk := way.normalized() * SPEED * speed_scale()
+			velocity.x = walk.x
+			velocity.z = walk.z
 	else:
 		var target := _nearest_player()
 		if target:

@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cgsspji18smle" path="res://lobby/lobby_screen.tscn" id="1_xldsp"]
 [ext_resource type="Script" uid="uid://cr2abnsynvkkq" path="res://lobby/join_screen.gd" id="2_0bjwb"]
-[ext_resource type="Theme" uid="uid://bwgdrcgopd0s1" path="res://lobby/lobby_theme.tres" id="3_i53lg"]
+[ext_resource type="Theme" path="res://lobby/lobby_light.tres" id="3_i53lg"]
 [ext_resource type="Texture2D" uid="uid://b4vhhnerdj650" path="res://icon.svg" id="4_q5f0x"]
 
 [sub_resource type="Animation" id="Animation_c2ij0"]
@@ -119,7 +119,7 @@ text = "Join"
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.647059, 0, 1)
+theme_override_colors/font_color = Color(0.66, 0.17, 0.13, 1)
 text = "An error occurred · o ·)>"
 horizontal_alignment = 1
 
@@ -162,7 +162,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="CanvasLayer/MessageContainer/JoiningServer/VBoxContainer" index="0"]
 layout_mode = 2
-text = "Joinning server"
+text = "Joining server"
 horizontal_alignment = 1
 
 [node name="LoadingIcon" type="TextureRect" parent="CanvasLayer/MessageContainer/JoiningServer/VBoxContainer" index="1"]

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/environment/neo_city/neo_district.gd" id="1_neo"]
+
+[node name="NeoDistrict" type="Node3D"]
+script = ExtResource("1_neo")

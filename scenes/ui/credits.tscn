@@ -1,38 +1,180 @@
 [gd_scene format=3 uid="uid://dj66nte78u87x"]
 
-[ext_resource type="PackedScene" uid="uid://cgsspji18smle" path="res://lobby/lobby_screen.tscn" id="1_m3vk0"]
-[ext_resource type="Script" uid="uid://cuqvj8grm28qy" path="res://scenes/ui/credits.gd" id="2_hvxmk"]
+[ext_resource type="Script" uid="uid://cuqvj8grm28qy" path="res://scenes/ui/credits.gd" id="script"]
+[ext_resource type="Theme" path="res://scenes/ui/kit/dispatch_theme.tres" id="dispatch"]
+[ext_resource type="Texture2D" path="res://scenes/ui/kit/dispatch_cursor.svg" id="cursor"]
 
-[node name="CreditsScreen" instance=ExtResource("1_m3vk0")]
-script = ExtResource("2_hvxmk")
+[ext_resource type="Texture2D" path="res://scenes/ui/kit/dusk_clouds.png" id="clouds"]
+[ext_resource type="Shader" path="res://scenes/ui/kit/dusk_print.gdshader" id="dusk"]
 
-[node name="Label" parent="MarginContainer2/VBoxContainer/Panel" index="0"]
+[sub_resource type="ShaderMaterial" id="Sky"]
+shader = ExtResource("dusk")
+
+[node name="CreditsScreen" type="Control"]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("dispatch")
+script = ExtResource("script")
+
+[node name="Surround" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.28, 0.32, 0.47, 1)
+mouse_filter = 2
+
+[node name="Sheet" type="Control" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Clouds" type="TextureRect" parent="Sheet"]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("clouds")
+material = SubResource("Sky")
+texture_filter = 1
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Sheet"]
+offset_left = 48.0
+offset_top = 262.0
+offset_right = 400.0
+offset_bottom = 300.0
+texture_filter = 1
 text = "Credits"
 
-[node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control" index="0"]
-theme_type_variation = &"Zero"
+[node name="Roll" type="GridContainer" parent="Sheet"]
+offset_left = 48.0
+offset_top = 316.0
+offset_right = 860.0
+offset_bottom = 560.0
+mouse_filter = 2
+columns = 2
+theme_override_constants/h_separation = 28
+theme_override_constants/v_separation = 4
 
-[node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" type="RichTextLabel" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" index="0"]
+[node name="Who1" type="Label" parent="Sheet/Roll"]
+custom_minimum_size = Vector2(270, 0)
 layout_mode = 2
-bbcode_enabled = true
-text = "[center]
-[b]Lobby[/b]
-Elías Zelada
+texture_filter = 1
+theme_override_font_sizes/font_size = 22
+text = "elie automata"
 
-[b]Cyberpunk Enforcer, Assassin & Techno Shaman[/b]
-elie automata
+[node name="What1" type="Label" parent="Sheet/Roll"]
+layout_mode = 2
+texture_filter = 1
+theme_override_colors/font_color = Color(0.36, 0.3, 0.44, 1)
+theme_override_font_sizes/font_size = 18
+text = "Cyberpunk Enforcer, Assassin, Techno Shaman"
 
-[b]Hologram interface & icons[/b]
-Wenrexa
+[node name="Who2" type="Label" parent="Sheet/Roll"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+texture_filter = 1
+theme_override_font_sizes/font_size = 22
+text = "Wenrexa"
 
-[b]Combat effects[/b]
-Will Tice / unTied Games
-PVFX Foundry
-Davit Masia & CodeManu
+[node name="What2" type="Label" parent="Sheet/Roll"]
+layout_mode = 2
+texture_filter = 1
+theme_override_colors/font_color = Color(0.36, 0.3, 0.44, 1)
+theme_override_font_sizes/font_size = 18
+text = "hologram interface and icons"
 
-[b]Bell Yard[/b]
-TowerCrane, adapted from Everything Library © David OReilly
-davidoreilly.com/library · creativecommons.org/licenses/by/4.0/
-Smoke Effect 01
-Valve and shell impact audio by Shapeforms Audio
-[/center]"
+[node name="Who3" type="Label" parent="Sheet/Roll"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+texture_filter = 1
+theme_override_font_sizes/font_size = 22
+text = "Will Tice / unTied Games"
+
+[node name="What3" type="Label" parent="Sheet/Roll"]
+layout_mode = 2
+texture_filter = 1
+theme_override_colors/font_color = Color(0.36, 0.3, 0.44, 1)
+theme_override_font_sizes/font_size = 18
+text = "combat effects"
+
+[node name="Who4" type="Label" parent="Sheet/Roll"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+texture_filter = 1
+theme_override_font_sizes/font_size = 22
+text = "PVFX Foundry"
+
+[node name="What4" type="Label" parent="Sheet/Roll"]
+layout_mode = 2
+texture_filter = 1
+theme_override_colors/font_color = Color(0.36, 0.3, 0.44, 1)
+theme_override_font_sizes/font_size = 18
+text = "combat effects"
+
+[node name="Who5" type="Label" parent="Sheet/Roll"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+texture_filter = 1
+theme_override_font_sizes/font_size = 22
+text = "Davit Masia and CodeManu"
+
+[node name="What5" type="Label" parent="Sheet/Roll"]
+layout_mode = 2
+texture_filter = 1
+theme_override_colors/font_color = Color(0.36, 0.3, 0.44, 1)
+theme_override_font_sizes/font_size = 18
+text = "combat effects"
+
+[node name="Who6" type="Label" parent="Sheet/Roll"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+texture_filter = 1
+theme_override_font_sizes/font_size = 22
+text = "KitBash3D"
+
+[node name="What6" type="Label" parent="Sheet/Roll"]
+layout_mode = 2
+texture_filter = 1
+theme_override_colors/font_color = Color(0.36, 0.3, 0.44, 1)
+theme_override_font_sizes/font_size = 18
+text = "Neo City: street, buildings and props"
+
+[node name="Who7" type="Label" parent="Sheet/Roll"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+texture_filter = 1
+theme_override_font_sizes/font_size = 22
+text = "Shapeforms Audio"
+
+[node name="What7" type="Label" parent="Sheet/Roll"]
+layout_mode = 2
+texture_filter = 1
+theme_override_colors/font_color = Color(0.36, 0.3, 0.44, 1)
+theme_override_font_sizes/font_size = 18
+text = "Shell impact audio"
+
+[node name="Who8" type="Label" parent="Sheet/Roll"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+texture_filter = 1
+theme_override_font_sizes/font_size = 22
+text = "Craftpix"
+
+[node name="What8" type="Label" parent="Sheet/Roll"]
+layout_mode = 2
+texture_filter = 1
+theme_override_colors/font_color = Color(0.36, 0.3, 0.44, 1)
+theme_override_font_sizes/font_size = 18
+text = "Sky with clouds pixel art set"
+
+[node name="BackButton" type="Button" parent="Sheet"]
+unique_name_in_owner = true
+offset_left = 45.0
+offset_top = 572.0
+offset_right = 200.0
+offset_bottom = 616.0
+texture_filter = 1
+theme_override_font_sizes/font_size = 24
+text = "back"
+icon = ExtResource("cursor")
+alignment = 0
